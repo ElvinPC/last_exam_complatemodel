@@ -87,9 +87,17 @@ class LoginView(APIView):
             return Response(
                 data={"success": False, "message": "Login ma'lumotlari noto'g'ri"},
                 status=status.HTTP_401_UNAUTHORIZED)
+
         if not user.check_password(password):
-            return Response(data={'success': False, 'message': "Parol noto'g'ri"}, status=status.HTTP_400_BAD_REQUEST)
+            return Response(
+                data={'success': False, 'message': "Parol noto'g'ri"},
+                status=status.HTTP_400_BAD_REQUEST)
+
+        if not user.is_active:
+            return Response(
+                data={'success': False, 'message': "Profilingiz hali aktiv emas. Avval parolni almashtiring."},
+                status=status.HTTP_403_FORBIDDEN
+            )
 
         token = get_tokens_for_user(user)
-
         return Response(data=token, status=status.HTTP_200_OK)

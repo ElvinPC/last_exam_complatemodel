@@ -91,19 +91,19 @@ class TeacherAndUser(APIView):
         return Response(data, status=status.HTTP_200_OK)
 
 
-@swagger_auto_schema(method='post', request_body=PasswordUpdateSerializer)
-@api_view(['POST'])
-@permission_classes([IsAuthenticated])
-def update_user_password(request):
-    serializer = PasswordUpdateSerializer(data=request.data)
-    serializer.is_valid(raise_exception=True)
-
-    new_password = serializer.validated_data['password']
-
-    user = request.user
-    user.set_password(new_password)
-    if not user.is_active:
-        user.is_active = True
-    user.save()
-
-    return Response({"detail": "Parol muvaffaqiyatli yangilandi"})
+# @swagger_auto_schema(method='post', request_body=PasswordUpdateSerializer)
+# @api_view(['POST'])
+# @permission_classes([IsAuthenticated])
+# def update_user_password(request):
+#     serializer = PasswordUpdateSerializer(data=request.data)
+#     serializer.is_valid(raise_exception=True)
+#
+#     new_password = serializer.validated_data['password']
+#
+#     user = request.user
+#     user.set_password(new_password)
+#     if not user.is_active:
+#         user.is_active = True
+#     user.save()
+#
+#     return Response({"detail": "Parol muvaffaqiyatli yangilandi"})

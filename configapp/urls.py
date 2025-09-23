@@ -4,7 +4,7 @@ from configapp.views import *
 from django.urls import path, include
 from configapp.views.registerview import *
 from configapp.views.groupview import *
-from .views import update_user_password
+from .views import *
 
 router = DefaultRouter()
 # router.register(r'teachers',TeacherCreateApi)
@@ -33,10 +33,10 @@ urlpatterns = [
     path('users/', UserApi.as_view()),
     path('users/<int:pk>/', UserApi.as_view()),
     path('departments/', DepartmentsAPIView.as_view()),
-    path('courses/', CourseAPIView.as_view()),
-    path('courses/<int:pk>/', CourseAPIView.as_view()),
+    # path('courses/', CourseAPIView.as_view()),
+    # path('courses/<int:pk>/', CourseAPIView.as_view()),
     path('departments/<int:pk>/', DepartmentsAPIView.as_view()),
-    path('update-password/', update_user_password, name='update-password'),
+    path('update-password/', StudentChangePassword.as_view()),
     path('students/', StudentApi.as_view()),
     path('students/<int:pk>/', StudentApi.as_view()),
     path('login/', LoginView.as_view()),
