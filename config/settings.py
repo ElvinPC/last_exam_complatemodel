@@ -45,15 +45,20 @@ INSTALLED_APPS = [
 ]
 SWAGGER_SETTINGS = {
     'SECURITY_DEFINITIONS': {
+        'Basic': {
+            'type': 'basic',
+            'description': 'Basic authentication: username & password kiriting',
+        },
         'Bearer': {
             'type': 'apiKey',
-            'name': 'Authorization',
             'in': 'header',
-            'description': "JWT Authorization header using the Bearer scheme. Example: 'Authorization",
-        }
+            'name': 'Authorization',
+            'description': 'JWT authentication. Format: Bearer <token>',
+        },
     },
     'USE_SESSION_AUTH': False,
 }
+
 
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
@@ -70,6 +75,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
 
 ROOT_URLCONF = 'config.urls'
 

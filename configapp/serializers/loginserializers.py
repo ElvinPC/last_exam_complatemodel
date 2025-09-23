@@ -1,4 +1,6 @@
 from django.core.cache import cache
+from drf_yasg.utils import swagger_auto_schema
+
 from configapp.models import User
 from rest_framework import serializers
 
@@ -60,3 +62,9 @@ class RegisterSerializer(serializers.ModelSerializer):
                 "email": "Bu email hali tasdiqlanmagan."
             })
         return attrs
+
+
+class LoginSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+    password = serializers.CharField(max_length=20)
+

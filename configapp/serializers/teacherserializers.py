@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from configapp.models.teachermodel import Teacher
+from configapp.models.teachermodel import Teacher, Departments, Course
 
 user = serializers.IntegerField(source='user.id', read_only=True)
 
@@ -9,7 +9,17 @@ class TeacherSerializers(serializers.ModelSerializer):
     class Meta:
         model = Teacher
         fields = "__all__"
-        read_only_fields = ['user']
+        # read_only_fields = ['user']
+class DepartmentsSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Departments
+        fields = "__all__"
+
+class CourseSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Course
+        fields = "__all__"
+
 
 
 

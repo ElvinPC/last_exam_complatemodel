@@ -1,7 +1,8 @@
 from configapp.models import *
 from django.db import models
 
-from configapp.models.teachermodel import Teacher
+from configapp.models import BaseModel
+from configapp.models.teachermodel import Teacher, Course
 
 
 class Day(BaseModel):

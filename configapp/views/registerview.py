@@ -8,6 +8,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from django.conf import settings
 
+from configapp.make_token import get_tokens_for_user
 from configapp.serializers.loginserializers import *
 from configapp.serializers.userserializers import UserSerializers
 
@@ -72,3 +73,23 @@ class VerifyCodeApiView(APIView):
             'status': False,
             'detail': 'OTP incorrect yoki vaqt tugagan'
         }, status=status.HTTP_400_BAD_REQUEST)
+class LoginView(APIView):
+    @swagger_auto_schema(request_body=LoginSerializer)
+    def post(self, request):
+        serializer = LoginSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        email = serializer.validated_data['email']
+        password = serializer.validated_data['password']
+
+        user = User.objects.filter(email=email).first()
+        if not user:
+            return Response(
+                data={"success": False, "message": "Login ma'lumotlari noto'g'ri"},
+                status=status.HTTP_401_UNAUTHORIZED)
+        if not user.check_password(password):
+            return Response(data={'success': False, 'message': "Parol noto'g'ri"}, status=status.HTTP_400_BAD_REQUEST)
+
+        token = get_tokens_for_user(user)
+
+        return Response(data=token, status=status.HTTP_200_OK)

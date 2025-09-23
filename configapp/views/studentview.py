@@ -1,12 +1,16 @@
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 from drf_yasg.utils import swagger_auto_schema
 from configapp.models.studentmodel import Student
+from configapp.permission import EmailConfirmedPermission
 from configapp.serializers.studentserializers import StudentSerializers
 from django.shortcuts import get_object_or_404
 
+
 class StudentApi(APIView):
+    permission_classes = [IsAuthenticated, EmailConfirmedPermission]
 
     @swagger_auto_schema(request_body=StudentSerializers)
     def post(self, request):

@@ -1,43 +1,48 @@
 from django.shortcuts import get_object_or_404
 from rest_framework.views import APIView
-from rest_framework.response import Response
-from rest_framework import status
-from drf_yasg.utils import swagger_auto_schema
 from configapp.models.usermodel import User
 from configapp.serializers import TeacherPostSerializer
-from configapp.serializers.teacherserializers import TeacherSerializers
 from configapp.serializers.userserializers import UserSerializers
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+from drf_yasg.utils import swagger_auto_schema
+
+from configapp.serializers.userserializers import PasswordUpdateSerializer
+
 
 class UserApi(APIView):
 
     @swagger_auto_schema(request_body=UserSerializers)
     def post(self, request):
         serializer = UserSerializers(data=request.data)
-        if serializer.is_valid(raise_exception=True):
-            serializer.save()
-            return Response({"message": "User qoshildi!"}, status=status.HTTP_201_CREATED)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response({"message": "User qo‘shildi!"}, status=status.HTTP_201_CREATED)
 
     def get(self, request, pk=None):
         if pk:
             user = get_object_or_404(User, pk=pk)
             serializer = UserSerializers(user)
-            return Response(serializer.data, status=status.HTTP_200_OK)
+            return Response(serializer.data)
         users = User.objects.all()
         serializer = UserSerializers(users, many=True)
-        return Response(serializer.data, status=status.HTTP_200_OK)
+        return Response(serializer.data)
 
     @swagger_auto_schema(request_body=UserSerializers)
     def put(self, request, pk):
         user = get_object_or_404(User, pk=pk)
         serializer = UserSerializers(user, data=request.data)
-        if serializer.is_valid(raise_exception=True):
-            serializer.save()
-            return Response(serializer.data, status=status.HTTP_200_OK)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data)
 
     def delete(self, request, pk):
         user = get_object_or_404(User, pk=pk)
         user.delete()
-        return Response({"detail": "O'chirildi"}, status=status.HTTP_204_NO_CONTENT)
+        return Response({"detail": "O‘chirildi"}, status=status.HTTP_204_NO_CONTENT)
+
+
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
@@ -84,3 +89,21 @@ class TeacherAndUser(APIView):
                 "user": user_data
             })
         return Response(data, status=status.HTTP_200_OK)
+
+
+@swagger_auto_schema(method='post', request_body=PasswordUpdateSerializer)
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def update_user_password(request):
+    serializer = PasswordUpdateSerializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+
+    new_password = serializer.validated_data['password']
+
+    user = request.user
+    user.set_password(new_password)
+    if not user.is_active:
+        user.is_active = True
+    user.save()
+
+    return Response({"detail": "Parol muvaffaqiyatli yangilandi"})
