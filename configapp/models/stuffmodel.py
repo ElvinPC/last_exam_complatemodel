@@ -17,7 +17,6 @@ class Organization(models.Model):
         return self.title
 
 
-# Xodimlarning datalarini saqlash uchun yuqoridagi Course va Departments modellari Worker bog'langan
 class ManagerOrganization(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     organization = models.ForeignKey(Organization, on_delete=models.CASCADE)
