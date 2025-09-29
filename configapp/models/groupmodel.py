@@ -1,4 +1,3 @@
-from configapp.models import *
 from django.db import models
 
 from configapp.models import BaseModel
@@ -29,7 +28,6 @@ class TableType(BaseModel):
         return self.title
 
 
-
 class Table(BaseModel):
     start_time = models.TimeField()
     end_time = models.TimeField()
@@ -50,6 +48,7 @@ class GroupStudent(BaseModel):
     updated = models.DateField(auto_now=True)
     start_date = models.DateField()
     end_date = models.DateField()
+    # price = models.CharField(max_length=15, blank=True, null=True)
     descriptions = models.CharField(max_length=500, blank=True, null=True)
 
     def __str__(self):
